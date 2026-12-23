@@ -1,0 +1,126 @@
+{
+    "tool": "Dosya İmza/Uzantı Denetleyici",
+    "version": "1.1",
+    "student_number": "250401406",
+    "size_limit_bytes": 7168,
+    "scan_time_utc": "2026-12-23T19:36:39.614759+00:00",
+    "target": "/mnt/paylasim/ornek_test_dosyalari",
+    "summary": {
+        "total_files": 5,
+        "status_counts": {
+            "normal": 1,
+            "review": 3,
+            "suspicious": 1,
+            "error": 0
+        },
+        "severity_counts": {
+            "Low": 1,
+            "Medium": 3,
+            "High": 1,
+            "Critical": 0
+        }
+    },
+    "results": [
+        {
+            "file": "/mnt/paylasim/ornek_test_dosyalari/bilinmeyen.bin",
+            "file_name": "bilinmeyen.bin",
+            "extension": ".bin",
+            "size_bytes": 20,
+            "detected_type": "UNKNOWN",
+            "magic_number_hex": "00 54 41 4E 49 4D 53 49 5A 5F 49 4D 5A 41 5F 54",
+            "sha256": "0efbce527fa1453bcb80b26aa680eda8e70d13d738ce11a98c5e8d8aca3dc01b",
+            "status": "review",
+            "severity": "Medium",
+            "findings": [
+                {
+                    "code": "UNKNOWN_SIGNATURE",
+                    "message": "Dosyanın ilk baytları tanımlı imzalardan biriyle eşleşmedi.",
+                    "severity": "Medium",
+                    "öneri": "Dosyayı açmadan önce kaynağını ve içeriğini güvenilir bir araçla doğrulayın; gerekirse imza veritabanını genişletin."
+                }
+            ]
+        },
+        {
+            "file": "/mnt/paylasim/ornek_test_dosyalari/bos.txt",
+            "file_name": "bos.txt",
+            "extension": ".txt",
+            "size_bytes": 0,
+            "detected_type": "EMPTY",
+            "magic_number_hex": "",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status": "review",
+            "severity": "Medium",
+            "findings": [
+                {
+                    "code": "EMPTY_FILE",
+                    "message": "Dosya boş; dosya imzası tespit edilemedi.",
+                    "severity": "Medium",
+                    "öneri": "Dosyanın kaynağını doğrulayın. Boş olması beklenmiyorsa dosyayı güvenilir kaynaktan yeniden alın."
+                }
+            ]
+        },
+        {
+            "file": "/mnt/paylasim/ornek_test_dosyalari/esik_ustu.txt",
+            "file_name": "esik_ustu.txt",
+            "extension": ".txt",
+            "size_bytes": 7169,
+            "detected_type": "TEXT",
+            "magic_number_hex": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41",
+            "sha256": "5c7bbe20bbaa748008e30c88f9d95fe4701ed44b949a99dffe6f03112235e17d",
+            "status": "review",
+            "severity": "Medium",
+            "findings": [
+                {
+                    "code": "SIGNATURE_EXTENSION_MATCH",
+                    "message": "Dosya imzası ile dosya uzantısı uyumlu.",
+                    "severity": "Low",
+                    "öneri": "İmza ve uzantı eşleşiyor; bu sonuç dosyanın tamamen güvenli olduğunu kanıtlamaz. Gerektiğinde ek zararlı yazılım taraması yapın."
+                },
+                {
+                    "code": "SIZE_LIMIT_EXCEEDED",
+                    "message": "Dosya boyutu kişisel eşik değerini aşıyor: 7168 bayt.",
+                    "severity": "Medium",
+                    "öneri": "Dosyanın bu boyutta olmasının beklenip beklenmediğini kontrol edin."
+                }
+            ]
+        },
+        {
+            "file": "/mnt/paylasim/ornek_test_dosyalari/normal_png.png",
+            "file_name": "normal_png.png",
+            "extension": ".png",
+            "size_bytes": 32,
+            "detected_type": "PNG",
+            "magic_number_hex": "89 50 4E 47 0D 0A 1A 0A 4B 4F 4E 54 52 4F 4C 4C",
+            "sha256": "e4e146eeb337129119461d5ebf0474470efed5e8f401ed856bdde9fe6f255705",
+            "status": "normal",
+            "severity": "Low",
+            "findings": [
+                {
+                    "code": "SIGNATURE_EXTENSION_MATCH",
+                    "message": "Dosya imzası ile dosya uzantısı uyumlu.",
+                    "severity": "Low",
+                    "öneri": "İmza ve uzantı eşleşiyor; bu sonuç dosyanın tamamen güvenli olduğunu kanıtlamaz. Gerektiğinde ek zararlı yazılım taraması yapın."
+                }
+            ]
+        },
+        {
+            "file": "/mnt/paylasim/ornek_test_dosyalari/uzantisi_png_ama_mz.png",
+            "file_name": "uzantisi_png_ama_mz.png",
+            "extension": ".png",
+            "size_bytes": 37,
+            "detected_type": "WINDOWS_EXECUTABLE",
+            "magic_number_hex": "4D 5A 90 00 4B 4F 4E 54 52 4F 4C 4C 55 5F 55 5A",
+            "sha256": "5a2192cc4fa82a625a9bdefa3fe9fd585c81a1faace93f65e9dc48efd270d44b",
+            "status": "suspicious",
+            "severity": "High",
+            "findings": [
+                {
+                    "code": "EXTENSION_SIGNATURE_MISMATCH",
+                    "message": "Dosya uzantısı ile içerikten tespit edilen gerçek tür uyuşmuyor.",
+                    "severity": "High",
+                    "öneri": "Dosyayı çalıştırmayın veya açmayın. Kaynağını doğrulayın, güvenlik taraması yapın ve yalnızca doğrulama sonrası doğru uzantıyı kullanın."
+                }
+            ]
+        }
+    ]
+}
