@@ -69,3 +69,10 @@ python3 dosya_imza_denetleyici.py 250401406 ornek_test_dosyalari dosya_analiz_ra
 ```
 
 Test dosyaları yalnızca imza denetimini göstermek için hazırlanmış küçük örneklerdir; geçerli bir resim veya çalıştırılabilir program değildir.
+## Proje Geliştirme
+
+Dosya İmza ve Uzantı Denetleyici Python 3 ile geliştirilmiştir.
+
+Program, dosyaların gerçek türünü dosya imzalarını kontrol ederek belirler.
+
+Analiz sonuçlarını JSON formatında raporlar.
